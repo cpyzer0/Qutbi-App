@@ -1,0 +1,268 @@
+package com.qutbi.app.ui
+
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.qutbi.app.R
+import com.qutbi.app.data.BOOKS
+import com.qutbi.app.data.Book
+import com.qutbi.app.data.BookState
+import com.qutbi.app.data.CATEGORIES
+import com.qutbi.app.data.Library
+import com.qutbi.app.data.plainArabic
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+
+private const val ALL = ""
+private const val SAVED = "*"
+
+/** The Islamic library: browse, download once, read offline. */
+@Composable
+fun LibraryScreen() {
+    val context = LocalContext.current
+    val library = remember { Library(context) }
+    val states = remember { mutableStateMapOf<String, BookState>() }
+    var query by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf(ALL) }
+    var shown by rememberSaveable { mutableStateOf("") }
+    var reading by rememberSaveable { mutableStateOf("") }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            val now = withContext(Dispatchers.IO) { BOOKS.associate { it.id to library.state(it) } }
+            now.forEach { (id, state) ->
+                // Keep the failure on screen until the reader tries again.
+                if (!(states[id] == BookState.Failed && state == BookState.Remote)) states[id] = state
+            }
+            delay(700)
+        }
+    }
+
+    val open = BOOKS.firstOrNull { it.id == reading }
+    if (open != null) {
+        PdfReader(library, open) { reading = "" }
+        return
+    }
+
+    val wanted = plainArabic(query)
+    val found = BOOKS.filter { book ->
+        (filter == ALL || book.category == filter || (filter == SAVED && states[book.id] == BookState.Ready)) &&
+            (wanted.isEmpty() || plainArabic(book.title).contains(wanted) || plainArabic(book.author).contains(wanted))
+    }
+    val home = wanted.isEmpty() && filter == ALL
+
+    LazyColumn(
+        Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        item { QField(query, { query = it }, stringResource(R.string.lib_search), icon = QIcons.Search) }
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(listOf(ALL, SAVED) + CATEGORIES) { key ->
+                    val label = when (key) {
+                        ALL -> stringResource(R.string.lib_all)
+                        SAVED -> stringResource(R.string.lib_downloaded)
+                        else -> key
+                    }
+                    FilterChip(selected = filter == key, onClick = { filter = key }, label = { Text(label) })
+                }
+            }
+        }
+        if (home) {
+            val last = library.last()
+            if (last != null && states[last.id] == BookState.Ready) {
+                item {
+                    QCard(Modifier.fillMaxWidth(), onClick = { reading = last.id }) {
+                        Text(stringResource(R.string.lib_continue), style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary)
+                        Text(last.title, style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.lib_page, digits(library.page(last) + 1), digits(library.pages(last))),
+                            style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+            item { SectionLabel(stringResource(R.string.lib_featured)) }
+            item { Shelf(BOOKS.filter { it.featured }) { shown = it.id } }
+            item { SectionLabel(stringResource(R.string.lib_recent)) }
+            item { Shelf(BOOKS.takeLast(5).reversed()) { shown = it.id } }
+            item { SectionLabel(stringResource(R.string.lib_books)) }
+        }
+        if (found.isEmpty()) item { Text(stringResource(R.string.lib_no_results)) }
+        items(found, key = { it.id }) { book ->
+            BookRow(book, states[book.id]) { shown = book.id }
+        }
+        item {
+            Text(stringResource(R.string.lib_source), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+
+    val book = BOOKS.firstOrNull { it.id == shown }
+    if (book != null) {
+        BookDialog(library, book, states[book.id] ?: BookState.Remote, { states[book.id] = it }, {
+            shown = ""
+            reading = book.id
+        }) { shown = "" }
+    }
+}
+
+@Composable
+private fun Shelf(books: List<Book>, pick: (Book) -> Unit) {
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        items(books, key = { it.id }) { book -> Cover(book, 112.dp, 160.dp) { pick(book) } }
+    }
+}
+
+/** A cover drawn by the app: one colour per subject, with a gilded frame. */
+@Composable
+private fun Cover(book: Book, width: Dp, height: Dp, onClick: (() -> Unit)? = null) {
+    val base = when (book.category) {
+        "الحديث" -> Color(0xFF1F5C46)
+        "الأذكار" -> Color(0xFF1E4E6B)
+        "العقيدة" -> Color(0xFF5A2E46)
+        "السيرة" -> Color(0xFF6B3F1E)
+        "العربية" -> Color(0xFF39406E)
+        else -> Color(0xFF2F5D5F)
+    }
+    val gold = Color(0xFFE3C27A)
+    var area = Modifier.width(width).height(height).clip(RoundedCornerShape(10.dp))
+        .background(Brush.verticalGradient(listOf(base, base.copy(alpha = 0.78f))))
+    if (onClick != null) area = area.clickable(onClick = onClick)
+    Column(
+        area.padding(6.dp).border(1.dp, gold, RoundedCornerShape(7.dp)).padding(6.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("✦", color = gold)
+        Text(book.title, color = Color.White, textAlign = TextAlign.Center, maxLines = 4,
+            overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
+        Text(book.author, color = gold, textAlign = TextAlign.Center, maxLines = 2,
+            overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+private fun BookRow(book: Book, state: BookState?, pick: () -> Unit) {
+    QCard(Modifier.fillMaxWidth(), onClick = pick, padding = 12.dp) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Cover(book, 64.dp, 92.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(book.title, style = MaterialTheme.typography.titleMedium)
+                Text(book.author, style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                when (state) {
+                    is BookState.Loading -> Progress(state)
+                    BookState.Ready -> Pill(stringResource(R.string.lib_downloaded))
+                    else -> Text(book.category, style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Progress(state: BookState.Loading) {
+    if (state.part < 0) {
+        LinearProgressIndicator(Modifier.fillMaxWidth())
+    } else {
+        LinearProgressIndicator(progress = { state.part }, modifier = Modifier.fillMaxWidth())
+    }
+    val text = when {
+        state.waiting -> stringResource(R.string.lib_waiting)
+        state.part < 0 -> stringResource(R.string.lib_downloading)
+        else -> digits((state.part * 100).toInt()) + "٪"
+    }
+    Text(text, style = MaterialTheme.typography.labelSmall)
+}
+
+@Composable
+private fun BookDialog(
+    library: Library, book: Book, state: BookState,
+    change: (BookState) -> Unit, read: () -> Unit, close: () -> Unit
+) {
+    val context = LocalContext.current
+    val refused = stringResource(R.string.lib_failed)
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(book.title) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(book.author, color = MaterialTheme.colorScheme.primary)
+                Text(book.about)
+                if (book.size.isNotEmpty()) {
+                    Text(stringResource(R.string.lib_size, book.size), style = MaterialTheme.typography.bodySmall)
+                }
+                if (state is BookState.Loading) Progress(state)
+                if (state == BookState.Failed) Text(refused, color = MaterialTheme.colorScheme.error)
+            }
+        },
+        confirmButton = {
+            when (state) {
+                BookState.Ready -> TextButton(onClick = read) { Text(stringResource(R.string.lib_read)) }
+                is BookState.Loading -> TextButton(onClick = {
+                    library.cancel(book)
+                    change(BookState.Remote)
+                }) { Text(stringResource(R.string.lib_cancel)) }
+                else -> TextButton(onClick = {
+                    if (library.download(book)) change(BookState.Loading(-1f, false))
+                    else Toast.makeText(context, refused, Toast.LENGTH_LONG).show()
+                }) { Text(stringResource(R.string.lib_download)) }
+            }
+        },
+        dismissButton = {
+            Row {
+                if (state == BookState.Ready) {
+                    TextButton(onClick = {
+                        library.delete(book)
+                        change(BookState.Remote)
+                    }) { Text(stringResource(R.string.lib_delete)) }
+                }
+                TextButton(onClick = close) { Text(stringResource(R.string.lib_close)) }
+            }
+        }
+    )
+}

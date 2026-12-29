@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">C\'est l\'heure de la prière %1$s</string>
+    <string name="adhan_call">Venez à la prière, venez à la réussite</string>
+    <string name="adhan_range">Adhan de %1$s à %2$s</string>
+    <string name="adhan_start">Début de l\'adhan</string>
+    <string name="adhan_end">Fin de l\'adhan</string>
+    <string name="soon_title">Adhan %1$s dans moins de 5 minutes</string>
+    <string name="soon_message">%1$s, préparez-vous pour la prière</string>
+    <string name="keep_using">Continuer à utiliser</string>
+</resources>

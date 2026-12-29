@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_tagline">Votre assistant dans l\'application</string>
+    <string name="ai_thinking">Je réfléchis…</string>
+    <string name="ai_hello">Bonjour ! Écrivez en arabe ou en darija : j\'ajoute des tâches, factures et notes, je cherche dans l\'application et j\'organise vos révisions. Rien ne change sans votre confirmation.</string>
+    <string name="ai_hint">Votre demande…</string>
+    <string name="ai_send">Envoyer</string>
+    <string name="ai_clear">Effacer la conversation</string>
+    <string name="ai_setup">Réglages du serveur</string>
+    <string name="ai_url">Adresse du serveur (https)</string>
+    <string name="ai_key">Clé secrète</string>
+    <string name="ai_privacy">À chaque message, votre serveur reçoit : le message, les tâches, factures et études en cours, les titres des notes avec leurs 80 premiers caractères et les heures de prière du jour. Le coffre n\'est jamais envoyé.</string>
+    <string name="ai_offline">Serveur injoignable. Vérifiez Internet et l\'adresse.</string>
+    <string name="ai_bad_key">Clé incorrecte. Vérifiez les réglages du serveur.</string>
+    <string name="ai_server_error">Erreur du serveur (%1$d).</string>
+    <string name="ai_confirm">Confirmer</string>
+    <string name="ai_confirm_all">Tout confirmer</string>
+    <string name="ai_cancelled">Annulé</string>
+    <string name="ai_failed">Non appliqué : élément introuvable ou déjà terminé.</string>
+    <string name="ai_add_task">Nouvelle tâche</string>
+    <string name="ai_add_note">Nouvelle note</string>
+    <string name="ai_add_bill">Nouvelle facture</string>
+    <string name="ai_add_study">Nouvel élément d\'étude</string>
+    <string name="ai_complete">Marquer comme terminé</string>
+    <string name="ai_pay">Enregistrer le paiement</string>
+    <string name="ai_chip_today">واش عندي اليوم؟</string>
+    <string name="ai_chip_plan">نظم لي يومي</string>
+    <string name="ai_chip_bills">شحال من فاتورة ما خلصتش؟</string>
+    <string name="ai_chip_add">زيد مهمة</string>
+</resources>

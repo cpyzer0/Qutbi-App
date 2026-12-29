@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fingerprint_lock">Fingerprint unlock</string>
+    <string name="fingerprint_hint">Open the app with your fingerprint or password</string>
+    <string name="contact_dev">Contact the developer</string>
+</resources>

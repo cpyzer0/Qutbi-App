@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quran_loading">Chargement du Coran…</string>
+    <string name="quran_load_error">Impossible de charger le Coran.</string>
+    <string name="quran_tab_surahs">Sourates</string>
+    <string name="quran_tab_search">Recherche</string>
+    <string name="quran_tab_favourites">Favoris</string>
+    <string name="quran_tab_hifz">Mémo</string>
+    <string name="quran_goto_hint">Sourate, numéro ou 2:255</string>
+    <string name="quran_continue">Reprendre</string>
+    <string name="surah_name">Sourate %1$s</string>
+    <string name="ayah_ref">%1$s, verset %2$s</string>
+    <string name="meccan">Mecquoise</string>
+    <string name="medinan">Médinoise</string>
+    <string name="ayah_count">%1$s versets</string>
+    <string name="quran_index">Index</string>
+    <string name="quran_font_size">Taille du texte</string>
+    <string name="quran_goto_ayah">Aller au verset</string>
+    <string name="quran_go">Aller</string>
+    <string name="quran_favourite">Favori</string>
+    <string name="quran_unfavourite">Retirer</string>
+    <string name="quran_copy">Copier</string>
+    <string name="quran_copied">Verset copié</string>
+    <string name="quran_share">Partager</string>
+    <string name="quran_search_hint">Écrivez le début du verset (en arabe)</string>
+    <string name="quran_results">%1$s résultats</string>
+    <string name="quran_no_favourites">Aucun favori. Touchez un verset pour l\'ajouter.</string>
+    <string name="quran_source">Texte : quran-json (CC BY 4.0), QuranEnc.com. Police : Amiri Quran (OFL). Riwaya : Hafs.</string>
+    <string name="hifz_intro">Votre hizb actuel, puis celui que vous visez.</string>
+    <string name="hifz_current">J\'en suis à</string>
+    <string name="hifz_target">Mon prochain objectif</string>
+    <string name="hifz_revisions">Révisions</string>
+    <string name="hifz_hizb">Hizb</string>
+    <string name="hifz_whole">Entier</string>
+    <string name="hifz_quarter">Quart</string>
+    <string name="hifz_eighth">Huitième</string>
+    <string name="hifz_starts">Début : %1$s, verset %2$s · ouvrir</string>
+    <string name="hifz_eighth_note">Huitièmes selon le découpage de Qalun.</string>
+    <string name="quran_page">Page %1$s</string>
+    <string name="quran_juz_hizb">Juz %1$s · Hizb %2$s</string>
+    <string name="quran_search">Recherche</string>
+</resources>

@@ -1,0 +1,88 @@
+package com.qutbi.app.ui
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.qutbi.app.R
+import com.qutbi.app.prayer.PrayerRepo
+import com.qutbi.app.prayer.prayerLabel
+import java.time.ZonedDateTime
+import kotlinx.coroutines.delay
+
+/** A still picture of Qutbi for notifications. */
+fun bearIcon(): Bitmap {
+    val image = ImageBitmap(240, 240)
+    CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(image), Size(240f, 240f)) {
+        drawRig(QutbiRig(Pose.PRAY), 1f, Offset(20f, 0f))
+    }
+    return image.asAndroidBitmap()
+}
+
+/** While the app is open, Qutbi warns the user five minutes before a prayer. */
+@Composable
+fun PrayerSoon(name: String, onCloseApp: () -> Unit) {
+    val context = LocalContext.current
+    val repo = remember { PrayerRepo(context.applicationContext) }
+    var coming by remember { mutableStateOf<Pair<String, Long>?>(null) }
+    var dismissed by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        while (true) {
+            val now = ZonedDateTime.now()
+            val next = repo.next(now)
+            coming = if (next != null && next.first != "Sunrise" && repo.settings.reminders &&
+                repo.settings.enabled(next.first) &&
+                next.second.toEpochSecond() - now.toEpochSecond() in 1L..300L
+            ) next.first to next.second.toEpochSecond() else null
+            delay(5000)
+        }
+    }
+    val prayer = coming ?: return
+    val key = prayer.first + prayer.second
+    if (key == dismissed) return
+    AlertDialog(
+        onDismissRequest = { dismissed = key },
+        text = {
+            Column(
+                Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Bear(Modifier.height(150.dp), pose = Pose.PRAY)
+                Text(
+                    stringResource(R.string.notify_soon_named, name, stringResource(prayerLabel(prayer.first))),
+                    textAlign = TextAlign.Center
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = { dismissed = key; onCloseApp() }) { Text(stringResource(R.string.close_app)) }
+        },
+        dismissButton = { TextButton(onClick = { dismissed = key }) { Text(stringResource(R.string.later)) } }
+    )
+}

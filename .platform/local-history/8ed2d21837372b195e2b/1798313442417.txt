@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retry">Réessayer</string>
+    <string name="tomorrow">Demain</string>
+    <string name="weekend">Week-end</string>
+    <string name="encoding">Encodage</string>
+    <string name="arabic_tools">Texte arabe</string>
+    <string name="encode_base64">Coder en Base64</string>
+    <string name="decode_base64">Décoder Base64</string>
+    <string name="to_arabic_digits">Chiffres ١٢٣</string>
+    <string name="to_western_digits">Chiffres 123</string>
+    <string name="file_conversion">Conversion de fichiers</string>
+</resources>

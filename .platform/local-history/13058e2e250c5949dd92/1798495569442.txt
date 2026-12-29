@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quran_loading">جارٍ تحميل المصحف…</string>
+    <string name="quran_load_error">تعذر تحميل المصحف.</string>
+    <string name="quran_tab_surahs">السور</string>
+    <string name="quran_tab_search">البحث</string>
+    <string name="quran_tab_favourites">المفضلة</string>
+    <string name="quran_tab_hifz">الحفظ</string>
+    <string name="quran_goto_hint">اسم السورة أو رقمها أو 2:255</string>
+    <string name="quran_continue">متابعة القراءة</string>
+    <string name="surah_name">سورة %1$s</string>
+    <string name="ayah_ref">%1$s، الآية %2$s</string>
+    <string name="meccan">مكية</string>
+    <string name="medinan">مدنية</string>
+    <string name="ayah_count">%1$s آية</string>
+    <string name="quran_index">الفهرس</string>
+    <string name="quran_font_size">حجم الخط</string>
+    <string name="quran_goto_ayah">الانتقال إلى آية</string>
+    <string name="quran_go">انتقال</string>
+    <string name="quran_favourite">المفضلة</string>
+    <string name="quran_unfavourite">إزالة</string>
+    <string name="quran_copy">نسخ</string>
+    <string name="quran_copied">تم نسخ الآية</string>
+    <string name="quran_share">مشاركة</string>
+    <string name="quran_search_hint">ابحث في القرآن</string>
+    <string name="quran_results">%1$s نتيجة</string>
+    <string name="quran_no_favourites">لا توجد آيات مفضلة. المس آية لإضافتها.</string>
+    <string name="quran_source">النص: quran-json (CC BY 4.0) من QuranEnc.com. الخط: Amiri Quran (OFL). برواية حفص.</string>
+    <string name="hifz_intro">حزبك الحالي، ثم الحزب الذي تتطلع لحفظه.</string>
+    <string name="hifz_current">أنا الآن في</string>
+    <string name="hifz_target">هدفي التالي</string>
+    <string name="hifz_revisions">المراجعات</string>
+    <string name="hifz_hizb">الحزب</string>
+    <string name="hifz_whole">كامل</string>
+    <string name="hifz_quarter">ربع</string>
+    <string name="hifz_eighth">ثمن</string>
+    <string name="hifz_starts">يبدأ من: %1$s، الآية %2$s · فتح</string>
+    <string name="hifz_eighth_note">الأثمان حسب تقسيم رواية قالون.</string>
+</resources>

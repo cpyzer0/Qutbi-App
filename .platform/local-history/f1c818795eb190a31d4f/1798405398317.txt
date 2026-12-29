@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adhan_title">حان الآن وقت صلاة %1$s</string>
+    <string name="adhan_call">حيّ على الصلاة، حيّ على الفلاح</string>
+    <string name="adhan_range">الأذان من %1$s إلى %2$s</string>
+    <string name="adhan_start">بداية الأذان</string>
+    <string name="adhan_end">نهاية الأذان</string>
+    <string name="soon_title">تبقّت 5 دقائق على أذان %1$s</string>
+    <string name="soon_message">%1$s، قم بتجهيز نفسك للصلاة</string>
+    <string name="keep_using">إكمال استعمال التطبيق</string>
+</resources>

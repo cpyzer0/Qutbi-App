@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fingerprint_lock">Déverrouillage par empreinte</string>
+    <string name="fingerprint_hint">Ouvrez l’application avec votre empreinte ou le mot de passe</string>
+    <string name="contact_dev">Contacter le développeur</string>
+</resources>

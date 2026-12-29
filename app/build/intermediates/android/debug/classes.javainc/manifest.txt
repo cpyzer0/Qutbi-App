@@ -1,0 +1,6 @@
+f	1
+ctx	83fd5c221d51f77b656b62b707c40889
+s	/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/gradle-import-1798304083937/app/build/intermediates/android/debug/gen/com/qutbi/app/Manifest.java	411	1798547917606	1798548067288	8621e8b6d583937dd3ff5f6b05f12e01
+o	/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/gradle-import-1798304083937/app/build/intermediates/android/debug/gen/com/qutbi/app/Manifest.java	com/qutbi/app/Manifest$permission.class,com/qutbi/app/Manifest.class
+a	com/qutbi/app/Manifest$permission.class	75a89e16e8bc25c8ee8fb1f2b08d7e07	N	permission
+a	com/qutbi/app/Manifest.class	1b38b3e29b2516dfd40a1fa3d159cb39	N	Manifest

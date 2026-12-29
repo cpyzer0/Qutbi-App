@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notify_soon_named">%1$s، اقترب وقت الصلاة القادمة: %2$s. الرجاء غلق التطبيق والتجهيز لها</string>
+    <string name="close_app">إغلاق التطبيق</string>
+    <string name="later">لاحقاً</string>
+    <string name="adhan">الأذان</string>
+    <string name="adhan_stop">إيقاف الأذان</string>
+    <string name="adhan_choose">اختيار ملف الأذان</string>
+    <string name="adhan_test">تجربة الأذان</string>
+    <string name="adhan_remove">حذف ملف الأذان</string>
+    <string name="adhan_hint">اختر تسجيل أذان من هاتفك. يعمل عند تفعيل التذكير في صفحة الصلاة</string>
+    <string name="security">الأمان</string>
+    <string name="data_section">البيانات</string>
+    <string name="about">حول التطبيق</string>
+    <string name="edit_photo">تعديل الصورة</string>
+    <string name="remove_photo">حذف الصورة</string>
+    <string name="zoom">التكبير</string>
+    <string name="straighten">ضبط الميلان</string>
+    <string name="rotate">تدوير</string>
+    <string name="flip">عكس</string>
+    <string name="reset">إعادة ضبط</string>
+    <string name="last_backup">آخر نسخة احتياطية: %1$s</string>
+</resources>

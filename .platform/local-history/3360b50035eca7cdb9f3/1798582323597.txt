@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_tagline">مساعدك داخل التطبيق</string>
+    <string name="ai_thinking">أفكّر…</string>
+    <string name="ai_hello">أهلاً! اكتب لي بالعربية أو بالدارجة: أضيف مهمة أو فاتورة أو ملاحظة، أبحث في تطبيقك، وأنظم دراستك. لا أغيّر شيئاً قبل تأكيدك.</string>
+    <string name="ai_hint">اكتب طلبك…</string>
+    <string name="ai_send">إرسال</string>
+    <string name="ai_clear">مسح المحادثة</string>
+    <string name="ai_setup">إعدادات الخادم</string>
+    <string name="ai_url">رابط الخادم (https)</string>
+    <string name="ai_key">المفتاح السري</string>
+    <string name="ai_privacy">عند كل رسالة تُرسل إلى خادمك: رسالتك، والمهام والفواتير والدراسة غير المنجزة، وعناوين الملاحظات مع أول 80 حرفاً، ومواقيت اليوم. الخزنة لا تُرسل أبداً.</string>
+    <string name="ai_offline">تعذر الوصول إلى الخادم. تأكد من الإنترنت ومن الرابط.</string>
+    <string name="ai_bad_key">المفتاح غير صحيح. راجع إعدادات الخادم.</string>
+    <string name="ai_server_error">خطأ من الخادم (%1$d).</string>
+    <string name="ai_confirm">تأكيد</string>
+    <string name="ai_confirm_all">تأكيد الكل</string>
+    <string name="ai_cancelled">أُلغي</string>
+    <string name="ai_failed">لم يُنفَّذ: العنصر غير موجود أو منجز.</string>
+    <string name="ai_add_task">مهمة جديدة</string>
+    <string name="ai_add_note">ملاحظة جديدة</string>
+    <string name="ai_add_bill">فاتورة جديدة</string>
+    <string name="ai_add_study">عنصر دراسة جديد</string>
+    <string name="ai_complete">تعليم كمنجز</string>
+    <string name="ai_pay">تسجيل الدفع</string>
+    <string name="ai_chip_today">واش عندي اليوم؟</string>
+    <string name="ai_chip_plan">نظم لي يومي</string>
+    <string name="ai_chip_bills">شحال من فاتورة ما خلصتش؟</string>
+    <string name="ai_chip_add">زيد مهمة</string>
+</resources>

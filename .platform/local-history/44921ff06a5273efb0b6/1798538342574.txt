@@ -1,0 +1,162 @@
+package com.qutbi.app.data
+
+import android.app.DownloadManager
+import android.content.Context
+import android.net.Uri
+import java.io.File
+
+/** A book of the catalogue. The PDF itself is downloaded when the reader asks for it. */
+class Book(
+    val id: String,
+    val title: String,
+    val author: String,
+    val category: String,
+    val about: String,
+    val size: String,
+    val url: String,
+    val featured: Boolean = false
+)
+
+private const val ROOT = "https://d1.islamhouse.com/data/ar/ih_books/"
+
+val CATEGORIES = listOf("الحديث", "الأذكار", "العقيدة", "السيرة", "العربية", "التجويد")
+
+/** Listed oldest first: the last entries are shown as recently added. */
+val BOOKS = listOf(
+    Book("nawawi40", "الأربعون النووية", "الإمام النووي", "الحديث",
+        "الأحاديث الأربعون مع زيادات ابن رجب، بعناية الشيخ عبد المحسن القاسم.", "0.3",
+        ROOT + "parts/Forty_Nawawi_Hadith/ar_Forty_Nawawi_Hadith_alQasim.pdf", true),
+    Book("riyad", "رياض الصالحين", "الإمام النووي", "الحديث",
+        "جامع لأحاديث العبادات والأخلاق والآداب.", "11.2",
+        ROOT + "single_01/ar_Riyad_usSaliheen.pdf", true),
+    Book("hisn", "حصن المسلم", "سعيد بن علي القحطاني", "الأذكار",
+        "أذكار وأدعية اليوم والليلة من الكتاب والسنة.", "2.2",
+        ROOT + "single_01/ar_Hisn_Almuslim.pdf", true),
+    Book("adhkar", "الأذكار", "الإمام النووي", "الأذكار",
+        "الأذكار النووية بتحقيق عامر ياسين.", "14.8",
+        ROOT + "single_01/ar_AnNawawia_Supplications.pdf"),
+    Book("mukhtasar", "مختصر رياض الصالحين", "أحمد بن عثمان المزيد", "الحديث",
+        "اختصار لكتاب رياض الصالحين.", "9.7",
+        ROOT + "single_01/ar_Mkhtsr_Riyad_AlSaliheen.pdf"),
+    Book("tahawiya", "العقيدة الطحاوية", "أبو جعفر الطحاوي", "العقيدة",
+        "متن مختصر مشهور في العقيدة.", "0.4",
+        ROOT + "single_010/ar-alaqidah-altahaweah.pdf"),
+    Book("wasitiya", "العقيدة الواسطية", "ابن تيمية", "العقيدة",
+        "رسالة مختصرة في العقيدة.", "0.8",
+        ROOT + "single_010/ar-alaqidah-alwasetiyaa.pdf"),
+    Book("sharh_tahawiya", "شرح العقيدة الطحاوية", "ابن أبي العز الحنفي", "العقيدة",
+        "شرح مفصل لمتن الطحاوية.", "9.4",
+        ROOT + "single/ar_explaining_al-aqida_al-tahaweia.pdf"),
+    Book("ajrumiya", "حاشية الآجرومية", "عبد الرحمن بن قاسم", "العربية",
+        "حاشية على متن الآجرومية في النحو.", "5.6",
+        ROOT + "single/ar_hashit_alagormiah.pdf"),
+    Book("nazm", "نظم الآجرومية", "عبيد ربه الشنقيطي", "العربية",
+        "نظم موجز لمتن الآجرومية.", "9.1",
+        ROOT + "single3/ar_nazm_ajormia_Shanqetee.pdf"),
+    Book("jazariya", "الشرح الوجيز على المقدمة الجزرية", "غانم قدوري الحمد", "التجويد",
+        "شرح ميسر لمنظومة ابن الجزري في التجويد.", "9.3",
+        ROOT + "single5/ar_sharh_wagiz_gazareia.pdf"),
+    Book("raheeq", "الرحيق المختوم", "صفي الرحمن المباركفوري", "السيرة",
+        "السيرة النبوية من المولد إلى الوفاة.", "",
+        ROOT + "single_010/ar-alraheq-almakhtum.pdf", true)
+)
+
+sealed class BookState {
+    object Remote : BookState()
+    /** [part] is between 0 and 1, or negative while the size is unknown. */
+    data class Loading(val part: Float, val waiting: Boolean) : BookState()
+    object Ready : BookState()
+    object Failed : BookState()
+}
+
+/** Downloads, files and reading places of the books. */
+class Library(context: Context) {
+    private val app = context.applicationContext
+    private val prefs = app.getSharedPreferences("library", Context.MODE_PRIVATE)
+    private val manager = app.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+
+    private fun folder() = File(app.getExternalFilesDir(null), "books").apply { mkdirs() }
+    fun file(book: Book) = File(folder(), book.id + ".pdf")
+    private fun part(book: Book) = File(folder(), book.id + ".part")
+
+    fun page(book: Book) = prefs.getInt("page_" + book.id, 0)
+    fun pages(book: Book) = prefs.getInt("pages_" + book.id, 0)
+    fun keep(book: Book, page: Int, pages: Int) = prefs.edit()
+        .putInt("page_" + book.id, page).putInt("pages_" + book.id, pages)
+        .putString("last", book.id).apply()
+
+    fun last() = BOOKS.firstOrNull { it.id == prefs.getString("last", null) }
+
+    var night: Boolean
+        get() = prefs.getBoolean("night", false)
+        set(value) = prefs.edit().putBoolean("night", value).apply()
+
+    /** False when the system refuses to start the download. */
+    fun download(book: Book): Boolean = try {
+        // The system adds a suffix instead of replacing, so clear the old attempt.
+        cancel(book)
+        folder()
+        val request = DownloadManager.Request(Uri.parse(book.url))
+            .setTitle(book.title)
+            .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE)
+            .setDestinationInExternalFilesDir(app, null, "books/" + book.id + ".part")
+        prefs.edit().putLong("dl_" + book.id, manager.enqueue(request)).apply()
+        true
+    } catch (e: Exception) {
+        false
+    }
+
+    fun cancel(book: Book) {
+        val id = prefs.getLong("dl_" + book.id, -1)
+        if (id >= 0) manager.remove(id)
+        part(book).delete()
+        prefs.edit().remove("dl_" + book.id).apply()
+    }
+
+    fun delete(book: Book) {
+        cancel(book)
+        file(book).delete()
+    }
+
+    /** Also moves a finished download into its final place. */
+    fun state(book: Book): BookState {
+        if (file(book).exists()) return BookState.Ready
+        val id = prefs.getLong("dl_" + book.id, -1)
+        if (id < 0) return BookState.Remote
+        manager.query(DownloadManager.Query().setFilterById(id)).use { row ->
+            if (!row.moveToFirst()) {
+                cancel(book)
+                return BookState.Remote
+            }
+            val status = row.getInt(row.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+            if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                val done = part(book)
+                if (isPdf(done) && done.renameTo(file(book))) {
+                    prefs.edit().remove("dl_" + book.id).apply()
+                    return BookState.Ready
+                }
+                cancel(book)
+                return BookState.Failed
+            }
+            if (status == DownloadManager.STATUS_FAILED) {
+                cancel(book)
+                return BookState.Failed
+            }
+            val got = row.getLong(row.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
+            val all = row.getLong(row.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
+            return BookState.Loading(
+                if (all > 0) got.toFloat() / all else -1f,
+                status == DownloadManager.STATUS_PAUSED
+            )
+        }
+    }
+
+    private fun isPdf(file: File): Boolean = try {
+        file.inputStream().use { input ->
+            val head = ByteArray(4)
+            input.read(head) == 4 && String(head, Charsets.US_ASCII) == "%PDF"
+        }
+    } catch (e: Exception) {
+        false
+    }
+}

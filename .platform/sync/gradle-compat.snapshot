@@ -1,0 +1,6 @@
+M	app
+D	app	lib	androidx.activity:activity-compose:1.13.0	IMPLEMENTATION	
+D	app	lib	androidx.compose.ui:ui:1.11.2	IMPLEMENTATION	
+D	app	lib	androidx.compose.foundation:foundation:1.11.2	IMPLEMENTATION	
+D	app	lib	androidx.compose.material3:material3:1.4.0	IMPLEMENTATION	
+D	app	lib	androidx.compose.ui:ui-tooling-preview:1.11.2	IMPLEMENTATION	

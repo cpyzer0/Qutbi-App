@@ -1,0 +1,6 @@
+#v2
+3
+/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/gradle-import-1798304083937/app/src/main/res/raw/adhan.mp3	0	0	text
+/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/gradle-import-1798304083937/app/src/main/res/drawable-nodpi/ic_launcher_art.png	0	0	preview
+/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/gradle-import-1798304083937/app/src/main/res/drawable/mascot_point.png	0	0	preview
+/storage/emulated/0/Android/data/com.tyron.code/files/codeassist/projects/gradle-import-1798304083937/app/src/main/kotlin/com/qutbi/app/RecordsViewModel.kt	0	0	text

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library">Bibliothèque</string>
+    <string name="library_desc">Livres à télécharger et lire hors ligne</string>
+    <string name="lib_search">Titre ou auteur</string>
+    <string name="lib_all">Tous</string>
+    <string name="lib_downloaded">Téléchargés</string>
+    <string name="lib_featured">À la une</string>
+    <string name="lib_recent">Ajouts récents</string>
+    <string name="lib_books">Tous les livres</string>
+    <string name="lib_continue">Continuer la lecture</string>
+    <string name="lib_download">Télécharger</string>
+    <string name="lib_downloading">Téléchargement…</string>
+    <string name="lib_read">Lire</string>
+    <string name="lib_delete">Supprimer</string>
+    <string name="lib_cancel">Annuler</string>
+    <string name="lib_waiting">En attente du réseau</string>
+    <string name="lib_failed">Échec du téléchargement. Vérifiez la connexion et réessayez.</string>
+    <string name="lib_no_results">Aucun livre</string>
+    <string name="lib_broken">Impossible d’ouvrir ce fichier.</string>
+    <string name="lib_close">Fermer</string>
+    <string name="lib_size">Taille : %1$s Mo</string>
+    <string name="lib_page">Page %1$s sur %2$s</string>
+    <string name="lib_night">Mode nuit</string>
+    <string name="lib_source">Source des livres : IslamHouse.com</string>
+</resources>

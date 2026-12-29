@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fingerprint_lock">الفتح بالبصمة</string>
+    <string name="fingerprint_hint">افتح التطبيق ببصمتك أو بكلمة السر</string>
+    <string name="contact_dev">تواصل مع المطور</string>
+</resources>

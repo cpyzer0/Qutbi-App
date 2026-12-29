@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library">المكتبة الإسلامية</string>
+    <string name="library_desc">كتب تحمّلها وتقرؤها دون إنترنت</string>
+    <string name="lib_search">ابحث باسم الكتاب أو المؤلف</string>
+    <string name="lib_all">الكل</string>
+    <string name="lib_downloaded">المحمّلة</string>
+    <string name="lib_featured">الكتب المميزة</string>
+    <string name="lib_recent">أضيف حديثاً</string>
+    <string name="lib_books">جميع الكتب</string>
+    <string name="lib_continue">متابعة القراءة</string>
+    <string name="lib_download">تحميل</string>
+    <string name="lib_downloading">جارٍ التحميل…</string>
+    <string name="lib_read">قراءة</string>
+    <string name="lib_delete">حذف</string>
+    <string name="lib_cancel">إلغاء التحميل</string>
+    <string name="lib_waiting">بانتظار الشبكة</string>
+    <string name="lib_failed">تعذّر التحميل. تحقق من الاتصال وأعد المحاولة.</string>
+    <string name="lib_no_results">لا توجد كتب</string>
+    <string name="lib_broken">تعذّر فتح الملف.</string>
+    <string name="lib_close">إغلاق</string>
+    <string name="lib_size">الحجم: %1$s ميغابايت</string>
+    <string name="lib_page">صفحة %1$s من %2$s</string>
+    <string name="lib_night">الوضع الليلي</string>
+    <string name="lib_source">مصدر الكتب: موقع دار الإسلام IslamHouse.com</string>
+</resources>
