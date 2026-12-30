@@ -1,44 +1,52 @@
-# Qutbi recovery progress — second pass
+# Qutbi recovery progress — third pass
 
-This directory contains a second, evidence-based recovery pass. It does not overwrite `main` or the original build outputs.
+This is an isolated recovery branch. The original `main` and `Force` branches remain untouched.
 
-## Recovered in this pass
+## Editable Kotlin source recovered
 
-### Android manifest and merged resources
-- `AndroidManifest.snapshot.xml`: the merged manifest captured from the debug build.
-- Arabic and French merged string resources, plus default and night theme values.
-- Seven app navigation vector icons and the adaptive launcher icon XML.
+There are now 29 Kotlin source snapshots copied from CodeAssist Local History:
+- `com.qutbi.app`: AiViewModel
+- `com.qutbi.app.data`: AiTools, BillCalculations, BillModels, Book, LibraryDb, Pomodoro, Quran
+- `com.qutbi.app.prayer`: AdhanService
+- `com.qutbi.app.reminders`: Focus, Reminders
+- `com.qutbi.app.security`: Biometric
+- `com.qutbi.app.ui`: AdhanScreen, AssistantsScreen, BearStage, BillsScreen, FocusScreen, HifzTab, LibraryScreen, MushafReader, PdfReader, PhotoEditor, PrayerSoon, QutbiArt, QuranScreen, StudyScreen, StyledText, ThemeReveal
+- `com.qutbi.app.ui.components`: QutbiComponents
 
-These are **merged build snapshots**, not guaranteed to be byte-for-byte identical to the original source resource files. Dependency-generated entries may be present.
+The newest recovered Kotlin snapshot is `BillsScreen`, timestamp `1798626675531` (2026-12-30 UTC). Other files use the newest timestamp found within their own Local History group. This does not prove all recovered files came from one identical build.
 
-### Quran text snapshots
-- 23 verse-numbered text chunks recovered from CodeAssist Local History.
-- Their embedded surah:ayah identifiers form a contiguous sequence from 1:1 through 114:6.
-- The chunks contain 6,236 verse records in total.
-- The files are preserved separately and named by their first and last verse identifiers. They are not yet merged into an app-ready database or JSON asset.
-- 13 additional Arabic text snapshots were preserved separately because they do not carry the same explicit `surah|ayah|` record format and their exact role is not yet confirmed.
+## Quran asset recovery
 
-The verse coverage is established from the recovered identifiers. The text has not yet been independently checked against a trusted canonical Quran edition, so do not treat this as a completed integrity verification.
+The recovered `Quran.kt` source explicitly reads files from `assets/quran/`. The branch now contains this expected structure under `recovered/assets/quran/`:
+- `meta.txt`: 1,438 records (114 surahs, 240 quarters, 480 eighths, 604 pages).
+- `text01.txt`–`text23.txt`: 23 verse-numbered chunks; contiguous verse identifiers from 1:1 through 114:6; 6,236 verse records.
+- `search01.txt`–`search12.txt`: 12 plain-Arabic search chunks; 6,236 lines total, ordered by their first/last verse boundaries.
 
-### Compiled application evidence
-The existing debug build contains 342 Kotlin-compiled `.class` files under the package `com.qutbi.app`. The class inventory includes:
-- `MainActivity`
-- `NotesScreenKt`, `VaultScreenKt`, `BackupScreenKt`, `AccountScreensKt`
-- `PrayerScreenKt`, `StudyScreenKt`, `TaskViewsKt`
-- `ConverterScreenKt`, `MoreScreenKt`, `ScreensKt`
-- `LibraryScreenKt`, `QuranScreenKt`, `MushafScreenKt`
-- `RecordsViewModel`, `TasksViewModel`, `TaskStore`, `PrayerRepo`, `PrayerReceiver`
+The data has been restored to the file names and directory expected by the recovered loader. It has not yet been tested by a clean Android build or independently checksum-verified against a canonical Quran edition. Thirteen raw Arabic text snapshots (one is an earlier duplicate from the same Local History group) are additionally preserved under `recovered/quran-data/unclassified-arabic-text/`.
 
-These are compiled bytecode artifacts, not editable Kotlin source. They can guide later decompilation and reconstruction, but do not replace the missing original source.
+## Manifest and resources
 
-## Still missing / not verified
-- The original `MainActivity.kt` and several other Kotlin source files were not found in Local History.
-- The original source `AndroidManifest.xml` was not found; only the merged build manifest was recovered.
-- The original complete resource source tree and binary assets are not fully restored.
-- A complete Gradle Wrapper and a verified buildable project structure are still missing.
+- `AndroidManifest.snapshot.xml`: merged debug manifest, not the original source manifest.
+- `resources-merged/`: Arabic/French values, default/night values, seven app navigation vector icons and adaptive launcher icon XML.
+- These are merged build snapshots; dependency-generated values may be present and original source resource files may differ.
+
+## Compiled evidence
+
+The existing debug build retains 342 Kotlin-compiled `.class` files under `com.qutbi.app`. `COMPILED_CLASS_INDEX.md` lists their exact paths. They include `MainActivity.class`, `NotesScreenKt`, `VaultScreenKt`, `BackupScreenKt`, `AccountScreensKt`, `PrayerScreenKt`, `StudyScreenKt`, `TaskViewsKt`, `RecordsViewModel`, `TasksViewModel`, `TaskStore`, and `PrayerRepo`.
+
+Compiled bytecode is not original editable Kotlin source. It may be used as evidence for later decompilation/reconstruction but must not be mistaken for restored source.
+
+## Build configuration backups
+
+`gradle-backup/` contains the four files found under `.platform/gradle-backup/`. The captured app configuration uses Android Gradle Plugin 8.7.3, Kotlin 2.1.0, compileSdk 36, minSdk 26 and targetSdk 36. These are recovered settings, not a confirmed complete build configuration.
+
+## Remaining gaps
+
+- Original `MainActivity.kt` and several other Kotlin source files were not found in Local History.
+- The original source manifest and complete original resource tree are not fully restored.
+- The Gradle Wrapper and some project files/dependencies are missing.
 - No clean build has been run from this recovery branch.
 
-## Safety and provenance
-- Recovery is isolated in `recovery/latest-source-snapshots`.
-- `main` and `Force` were not changed.
-- Each recovered file is copied from an existing Local History or build-output path. No replacement implementation has been fabricated and presented as original source.
+## Safety
+
+Recovery remains isolated in `recovery/latest-source-snapshots`. `main` and `Force` were not modified. No fabricated replacement source has been passed off as original project code.
