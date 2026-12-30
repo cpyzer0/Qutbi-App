@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="fingerprint_lock">Déverrouillage par empreinte</string>
+<string name="fingerprint_hint">Ouvrez l’application avec votre empreinte ou le mot de passe</string>
+<string name="contact_dev">Contacter le développeur</string>
+<string name="notify_soon_named">%1$s, la prière %2$s approche. Fermez l’application et préparez-vous</string>
+<string name="close_app">Fermer l’application</string>
+<string name="later">Plus tard</string>
+<string name="adhan">Adhan</string>
+<string name="adhan_stop">Arrêter l’adhan</string>
+<string name="adhan_choose">Choisir le fichier de l’adhan</string>
+<string name="adhan_test">Écouter l’adhan</string>
+<string name="adhan_remove">Rétablir l’adhan par défaut</string>
+<string name="adhan_hint">L’adhan par défaut est prêt, vous pouvez en choisir un autre. Actif avec les rappels de prière</string>
+<string name="security">Sécurité</string>
+<string name="data_section">Données</string>
+<string name="about">À propos</string>
+<string name="edit_photo">Modifier la photo</string>
+<string name="remove_photo">Supprimer la photo</string>
+<string name="zoom">Zoom</string>
+<string name="straighten">Redresser</string>
+<string name="rotate">Pivoter</string>
+<string name="flip">Miroir</string>
+<string name="reset">Réinitialiser</string>
+<string name="last_backup">Dernière sauvegarde : %1$s</string>
+<string name="retry">Réessayer</string>
+<string name="tomorrow">Demain</string>
+<string name="weekend">Week-end</string>
+<string name="encoding">Encodage</string>
+<string name="arabic_tools">Texte arabe</string>
+<string name="encode_base64">Coder en Base64</string>
+<string name="decode_base64">Décoder Base64</string>
+<string name="to_arabic_digits">Chiffres ١٢٣</string>
+<string name="to_western_digits">Chiffres 123</string>
+<string name="file_conversion">Conversion de fichiers</string>
+</resources>
