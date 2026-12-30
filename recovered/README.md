@@ -1,30 +1,46 @@
 # Qutbi — recovered source snapshots
 
-This recovery branch was created from the existing `main` commit without changing `main`.
+This branch is an isolated recovery workspace. It does not replace the original `main` branch.
 
-## What this is
-This is a **partial source recovery**, not a verified, buildable Android project. The recovered Kotlin files were copied from the newest available CodeAssist Local History snapshot for each identified source file. They are placed under `recovered/src/main/java/` using package declarations and class/function names to infer filenames.
+## Recovered editable Kotlin source
 
-## Important limitations
-- The original `app/src/main/java` source tree was absent from the uploaded `main` commit.
-- The original `AndroidManifest.xml`, complete resource tree, Gradle wrapper, and several core screens/classes (including the original app entry point) were not found in the repository snapshot.
-- The APK and compiled Kotlin class files are present in `app/build/`, but they are build outputs, not the original editable source.
-- Therefore this branch must **not** be treated as a ready-to-build replacement for the original project.
+There are now 29 recovered Kotlin source files, copied from the newest available CodeAssist Local History snapshot for each identified file. Paths were inferred from package declarations and declarations in the source.
 
-## Recovered Kotlin source files
 - `com.qutbi.app`: AiViewModel
-- `com.qutbi.app.data`: AiTools, BillModels, Book, Pomodoro, Quran
+- `com.qutbi.app.data`: AiTools, BillCalculations, BillModels, Book, LibraryDb, Pomodoro, Quran
 - `com.qutbi.app.prayer`: AdhanService
 - `com.qutbi.app.reminders`: Focus, Reminders
 - `com.qutbi.app.security`: Biometric
-- `com.qutbi.app.ui`: AdhanScreen, AssistantsScreen, BillsScreen, FocusScreen, HifzTab, LibraryScreen, MushafReader, PdfReader, PhotoEditor, PrayerSoon, QuranScreen, StyledText, ThemeReveal
+- `com.qutbi.app.ui`: AdhanScreen, AssistantsScreen, BearStage, BillsScreen, FocusScreen, HifzTab, LibraryScreen, MushafReader, PdfReader, PhotoEditor, PrayerSoon, QutbiArt, QuranScreen, StudyScreen, StyledText, ThemeReveal
 - `com.qutbi.app.ui.components`: QutbiComponents
 
-## Build configuration backups
-The files in `recovered/gradle-backup/` are copies of the Gradle configuration that was found under `.platform/gradle-backup/`. They are preserved as evidence, not asserted to be a complete build setup.
+The newest recovered Kotlin snapshot is `BillsScreen`, timestamp `1798626675531` (2026-12-30 UTC). Other files use the newest timestamp found within their own Local History group. This does not prove all recovered files came from one identical build.
 
-## Source freshness
-The latest recovered source snapshot in this set is BillsScreen, saved at Unix-millisecond timestamp `1798626675531` (2026-12-30 UTC). Other files use the newest timestamp available in their own Local History group. This does not prove these files were all part of one coherent final build.
+## Quran assets restored to the expected layout
 
-## Safety
-The original `main` and `Force` branches were not overwritten. Continue recovery in a separate branch and keep an independent backup before attempting integration.
+The recovered `Quran.kt` loader reads from `assets/quran/`. This branch now contains:
+- `meta.txt`: 1,438 metadata records — 114 surahs, 240 quarter divisions, 480 eighth divisions and 604 page starts.
+- `text01.txt` through `text23.txt`: 23 verse-numbered chunks covering 1:1 through 114:6, with 6,236 verse records.
+- `search01.txt` through `search12.txt`: 12 plain-Arabic search chunks, with 6,236 lines in total, ordered by their verse boundaries.
+
+These assets were restored from Local History and placed under `recovered/assets/quran/`, matching the path and file naming convention used by `Quran.load`. They have not yet been run through an Android build or independently checksum-verified against a trusted canonical edition. The 13 original unclassified Arabic text snapshots (including one earlier duplicate snapshot) are also preserved under `quran-data/unclassified-arabic-text/`.
+
+## Additional recovered evidence
+
+- `AndroidManifest.snapshot.xml`: merged manifest from the retained debug build; not the original source manifest.
+- `resources-merged/`: Arabic and French string resources, default/night values, navigation vector icons and adaptive launcher icon XML copied from merged build resources.
+- `COMPILED_CLASS_INDEX.md`: exact paths of 342 retained compiled Kotlin class files. This includes `MainActivity.class` and missing-screen bytecode, but bytecode is not original editable Kotlin source.
+- `RECOVERY_PROGRESS.md`: current inventory, evidence and remaining gaps.
+
+## Gradle backups
+
+`gradle-backup/` contains the four configuration files found under `.platform/gradle-backup/`. The captured app configuration uses Android Gradle Plugin 8.7.3, Kotlin 2.1.0, compileSdk 36, minSdk 26 and targetSdk 36. These are recovered settings, not a confirmed complete build configuration.
+
+## Remaining gaps
+
+- Original `MainActivity.kt` and several other Kotlin sources were not found in Local History.
+- The original source manifest and complete original resource tree are not fully restored.
+- The Gradle Wrapper and some project files/dependencies are missing.
+- No clean build has been run from this recovery branch.
+
+Do not treat this as a build-ready project yet. Continue recovery in this branch and preserve an independent backup before integrating anything into the original project.
