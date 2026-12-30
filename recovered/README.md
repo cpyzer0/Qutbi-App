@@ -4,7 +4,7 @@ This branch is an isolated recovery workspace. It does not replace the original 
 
 ## Recovered editable Kotlin source
 
-The following 25 Kotlin source files were copied from the newest available CodeAssist Local History snapshot for each identified file. Their paths were inferred from package declarations and source declarations.
+The following 24 Kotlin source files were copied from the newest available CodeAssist Local History snapshot for each identified file. Their paths were inferred from package declarations and source declarations.
 
 - `com.qutbi.app`: AiViewModel
 - `com.qutbi.app.data`: AiTools, BillModels, Book, Pomodoro, Quran
