@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_analysis">التحليل</string>
+    <string name="bills_later">لاحقاً</string>
+    <string name="bills_search">ابحث بالاسم أو رقم المشترك</string>
+    <string name="sort_date">الترتيب: التاريخ</string>
+    <string name="sort_amount">الترتيب: المبلغ</string>
+    <string name="sort_name">الترتيب: الاسم</string>
+    <string name="repeat_none">مرة واحدة</string>
+    <string name="repeat_month">شهرياً</string>
+    <string name="repeat_two_months">كل شهرين</string>
+    <string name="repeat_quarter">كل 3 أشهر</string>
+    <string name="repeat_year">سنوياً</string>
+    <string name="repeat_hint">عند تسديدها تُنشأ الفاتورة التالية تلقائياً</string>
+    <string name="bill_repeat">التكرار</string>
+    <string name="remind_before">التذكير قبل الاستحقاق</string>
+    <string name="bill_name_optional">اسم الفاتورة (اختياري)</string>
+    <string name="bill_reference">رقم المشترك</string>
+    <string name="bill_reference_optional">رقم المشترك أو العقد (اختياري)</string>
+    <string name="reference_copy">نسخ الرقم</string>
+    <string name="reference_copied">تم نسخ الرقم</string>
+    <string name="bill_type">النوع</string>
+    <string name="bill_due">تاريخ الاستحقاق</string>
+    <string name="bill_paid_on">تاريخ التسديد</string>
+    <string name="bills_six_months">المدفوع في 6 أشهر (%1$s)</string>
+    <string name="bills_by_type">حسب النوع</string>
+    <string name="bills_no_payments">يظهر التحليل بعد تسديد أول فاتورة</string>
+    <string name="bills_share">مشاركة غير المسددة</string>
+    <string name="bills_export">تصدير CSV</string>
+    <string name="export_done">تم حفظ الملف</string>
+    <string name="export_failed">تعذّر حفظ الملف</string>
+    <plurals name="bill_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يوماً</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+</resources>

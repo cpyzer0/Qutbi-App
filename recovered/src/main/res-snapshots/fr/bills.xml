@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bills_analysis">Analyse</string>
+    <string name="bills_later">Plus tard</string>
+    <string name="bills_search">Nom ou n° d\'abonné</string>
+    <string name="sort_date">Tri : date</string>
+    <string name="sort_amount">Tri : montant</string>
+    <string name="sort_name">Tri : nom</string>
+    <string name="repeat_none">Une fois</string>
+    <string name="repeat_month">Chaque mois</string>
+    <string name="repeat_two_months">Tous les 2 mois</string>
+    <string name="repeat_quarter">Tous les 3 mois</string>
+    <string name="repeat_year">Chaque année</string>
+    <string name="repeat_hint">Une fois payée, la suivante est créée automatiquement</string>
+    <string name="bill_repeat">Répétition</string>
+    <string name="remind_before">Rappel avant l\'échéance</string>
+    <string name="bill_name_optional">Nom de la facture (facultatif)</string>
+    <string name="bill_reference">N° d\'abonné</string>
+    <string name="bill_reference_optional">N° d\'abonné ou de contrat (facultatif)</string>
+    <string name="reference_copy">Copier le numéro</string>
+    <string name="reference_copied">Numéro copié</string>
+    <string name="bill_type">Type</string>
+    <string name="bill_due">Échéance</string>
+    <string name="bill_paid_on">Payée le</string>
+    <string name="bills_six_months">Payé sur 6 mois (%1$s)</string>
+    <string name="bills_by_type">Par type</string>
+    <string name="bills_no_payments">L\'analyse apparaît après le premier paiement</string>
+    <string name="bills_share">Partager les impayées</string>
+    <string name="bills_export">Exporter en CSV</string>
+    <string name="export_done">Fichier enregistré</string>
+    <string name="export_failed">Échec de l\'enregistrement</string>
+    <plurals name="bill_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+</resources>
